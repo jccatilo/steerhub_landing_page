@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STEER Hub</title>
+    <link rel="icon" type="image/png" href="images/BSU_LOGO.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+      <nav class="container mx-auto px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <a href="/index.html">
+              <img src="images/BSU_LOGO.png" class="h-12" alt="BSU Logo" />
+            </a>
+            <h1 class="text-2xl font-bold text-red-800">STEER Hub</h1>
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a onclick="document.getElementById('home').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">Home</a>
+            <a onclick="document.getElementById('departments').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">Research Centers</a>
+            <a onclick="document.getElementById('details').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">About Us</a>
+            <a onclick="document.getElementById('footer').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">Contact</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen">
+      <div class="absolute inset-0">
+        <img
+          src="images/BSU2.png"
+          alt="Research Lab"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-red-900/90 to-gray-900/75"></div>
+      </div>
+      <div class="relative container mx-auto px-6 h-full flex items-center justify-between">
+        <div class="max-w-2xl text-white" data-aos="fade-up">
+          <h2 class="text-5xl font-bold mb-6">
+            Science, Technology, Engineering and Environment Research Hub
+          </h2>
+          <p class="text-xl mb-8">
+            The STEER Hub Research Centers advance science, engineering,
+            technology, and environmental research, fostering innovation with
+            societal impact. Located in Alangilan, Batangas City, it houses
+            university research, local locators, and PEZA locators, driving
+            economic growth.
+          </p>
+          <button onclick="document.getElementById('details').scrollIntoView({ behavior: 'smooth' })"
+            class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg transition duration-300">
+            See More
+          </button>
+        </div>
+      </div>
+      
+      <!-- Chatbot Button -->
+      <a href="https://chatgpt.com/g/g-BezUJjM4W-bsu-chatbot" target="_blank" 
+      class="group fixed bottom-6 right-6 bg-white text-red-700 border border-red-700 rounded-full p-3 shadow-lg hover:bg-red-700 hover:text-white transition duration-300 z-50 animate-bounce 
+             hover:scale-110 hover:rotate-3 hover:shadow-xl hover:glow-effect active:scale-95 active:rotate-0">
+   
+     <!-- Message that loops on all devices -->
+     <div id="popup-message" class="absolute right-20 bottom-8 flex items-center whitespace-nowrap bg-white text-red-700 text-sm font-semibold px-4 py-2 rounded-[50px] shadow-md border border-red-300 opacity-100 transition-opacity duration-500
+                 before:content-[''] before:absolute before:right-[-6px] before:bottom-2 before:border-[10px] before:border-transparent before:border-l-white before:drop-shadow">
+       Chat with me!
+     </div>
+   
+     <!-- Chatbot icon -->
+     <img src="images/logo/bsuchatbot.png" alt="Chatbot Icon" class="w-12 h-12 scale-125 object-contain" />
+   </a>
+   
+   <!-- Script to fade in/out repeatedly -->
+   <script>
+     document.addEventListener('DOMContentLoaded', () => {
+       const popup = document.getElementById('popup-message');
+       if (!popup) return;
+   
+       let visible = true;
+       setInterval(() => {
+         popup.classList.toggle('opacity-0');
+         popup.classList.toggle('opacity-100');
+       }, 3000); 
+     });
+   </script>
+
+
+   <style>
+     .group:hover {
+       box-shadow: 0 0 15px 5px rgba(255, 99, 71, 0.7);
+       filter: brightness(1.2);
+     }
+   </style>   
+   
+   
+    </section>
+
+    <!-- Department Carousel -->
+    <section id="departments" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <h2
+          class="text-4xl font-bold text-center mb-16 text-gray-800"
+          data-aos="fade-up"
+        >
+          RESEARCH CENTERS
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <a href="departments/likha-fablab.html" class="block">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105"
+              data-aos="fade-up"
+            >
+              <img
+                src="images/1.png"
+                alt="Likha FabLab"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">LIKHA FABLAB</h3>
+                <p class="text-gray-600">Manufacturing Research Center.</p>
+              </div>
+            </div>
+          </a>
+          <a href="departments/mtcc.html" class="block">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <img
+                src="images/2.png"
+                alt="MTCC"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">MTCC</h3>
+                <p class="text-gray-600">
+                  Material Testing and Calibration Center
+                </p>
+              </div>
+            </div>
+          </a>
+          <a href="departments/cti.html" class="block">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <img
+                src="images/3.png"
+                alt="CTI"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">CTI</h3>
+                <p class="text-gray-600">
+                  Center for Technopreneurship and Innovation
+                </p>
+              </div>
+            </div>
+          </a>
+          <a href="departments/esrc.html" class="block">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <img
+                src="images/4.png"
+                alt="ESRC"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">ESRC</h3>
+                <p class="text-gray-600">Electronics Systems Research Center</p>
+              </div>
+            </div>
+          </a>
+          <a href="departments/gis.html" class="block">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <img
+                src="images/5.png"
+                alt="GIS"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">GIS</h3>
+                <p class="text-gray-600">GIS Application Development Center</p>
+              </div>
+            </div>
+          </a>
+          <a href="departments/dtc.html" class="block">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <img
+                src="images/6.png"
+                alt="DTC"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">DTC</h3>
+                <p class="text-gray-600">Digital Transformation Center</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="relative container mx-auto px-6 h-full flex items-center font-sans p-10 h-min-screen">
+          <h2 class="prose prose-lg text-xl text-black text-justify font-sans pt-3">
+            Batangas State University, the National Engineering University, has several 
+            research centers on its campus that provide opportunities for students, faculty, 
+            and even outside stakeholders to explore new ideas and make important contributions 
+            to their field of study. These research centers cover a variety of disciplines, 
+            such as science, engineering, technology, and the environment, among others, and 
+            are equipped with the latest tools and resources to support innovative research projects. 
+            If you're looking for hands-on experience in research or looking to make your next big discovery, 
+            BatStateU-The NEU is a great place to begin.
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="relative custom-bg bg-cover bg-center bg-no-repeat">
+      <div class="relative container mx-auto px-6 h-full flex items-center font-sans p-10 h-min-screen">
+        <div class="prose prose-lg text-xl text-black text-justify font-sans">
+          <h1 class="text-left text-3xl mb-6 font-bold" style="font-family: Arial, sans-serif;">
+            INFORMATION
+          </h1>
+
+          <p class="pt-3">
+            Driven to develop competitive advantage through improved research capability and strong research culture, the university has constructed a 120 million pesos worth of research infrastructure, the Science, Technology, Engineering and Environment Research Hub (STEER Hub). The Hub will house research centers and laboratories in specialized fields in engineering, science, technology and environment with focus on Artificial Intelligence and Data Analytics.
+          </p>
+          <p class="pt-3">
+            These research centers and laboratories aim to develop high – level research in the different fields of science, engineering, technology and environment which has impact to the society. Situated in the technology campus in Alangilan, Batangas City, the hub will be equipped with laboratories for different fields, lecture rooms for small and large class, conference room, a FabLab and an open space at the fifth floor that can be used during hosting of symposium or workshop. Indeed, the university values research as a potent catalyst for alleviating poverty and achieving economic stability.
+          </p>
+          <p class="pt-3">
+            Last March 9, 2017, the Regional Development Council through RDC Resolution No. IV-A-18-2017 Approved the Batangas State University Science, Technology Engineering and Environment Research (STEER) Hub as CALABARZON’s Center for Science, Technology Engineering and Environment Research. This signifies the university‟s initiative to take the lead in conducting high – impact researches that can benefit the region. STEER Hub shall be a facility open to research agencies, public and private Higher Education Institution (HEI) in the region.
+          </p>
+          <p class="pt-3">
+            The STEER Hub houses research centers in the first and second floors and locator spaces for startups and exporting industries. The research centers include the Center for Technopreneurship and Innovation, Digital Transformation Center, Electronic Systems Research Center, GIS Applications Development Center, Manufacturing Research Center and Materials Testing and Calibration Center.
+          </p>
+          <p class="pt-3">
+            Interim, STEER Hub is the home of the first Knowledge, Innovation and Science Technology (KIST) Park proclaimed as a Special Economic Zone (SEZ) by Pres. Rodrigo Duterte on May 2020 by virtue of Presidential Proclamation No. 947, s.2020.
+          </p>
+          <p class="pt-3">
+            The university aims to provide significant support to the government in alleviating poverty and achieving economic stability and to become an instrument for sustainable national development that is driven by technology and innovation for global competitiveness.
+          </p>
+        </div>
+      </div>
+    </section>
+  
+
+    <footer id="footer" class="bg-gray-900 text-white py-12">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Add your footer content here -->
+          <div>
+            <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+            <p>Batangas State University - The NEU</p>
+            <p>Alangilan, Batangas City</p>
+            <p>Email: info@bsu.edu.ph</p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li><a href="#home" class="hover:text-red-400">Home</a></li>
+              <li><a href="#departments" class="hover:text-red-400">Research Centers</a></li>
+              <li><a href="#details" class="hover:text-red-400">About Us</a></li>
+              <li><a href="#footer" class="hover:text-red-400">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+            <div class="flex space-x-4">
+              <a href="#" class="hover:text-red-400">Facebook</a>
+              <a href="#" class="hover:text-red-400">Twitter</a>
+              <a href="#" class="hover:text-red-400">Instagram</a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-10 text-sm text-gray-400">
+          &copy; 2025 Batangas State University - The National Engineering University. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>
