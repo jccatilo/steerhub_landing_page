@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
   </head>
-  <body class="bg-gray-50">
+  <body class="bg-gray-50 scroll-smooth antialiased">
     <!-- Header -->
     <header class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
       <nav class="container mx-auto px-6 py-3">
@@ -21,16 +21,32 @@
           </div>
           <div class="hidden md:flex space-x-8">
             <a onclick="document.getElementById('home').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">Home</a>
+            <a onclick="document.getElementById('apps').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">Apps</a>
             <a onclick="document.getElementById('departments').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">Research Centers</a>
             <a onclick="document.getElementById('details').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">About Us</a>
             <a onclick="document.getElementById('footer').scrollIntoView({ behavior: 'smooth' })" class="text-gray-600 hover:text-blue-800 cursor-pointer">Contact</a>
+          </div>
+          <button id="mobileMenuButton" type="button" class="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-red-300" aria-controls="mobileMenu" aria-expanded="false">
+            <span class="sr-only">Open menu</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden pt-3">
+          <div class="rounded-2xl border border-gray-100 bg-white/95 shadow-lg backdrop-blur-sm overflow-hidden">
+            <button type="button" class="mobileNavItem w-full text-left px-5 py-4 text-gray-700 hover:bg-red-50 hover:text-red-800 transition" data-target="home">Home</button>
+            <button type="button" class="mobileNavItem w-full text-left px-5 py-4 text-gray-700 hover:bg-red-50 hover:text-red-800 transition" data-target="apps">Apps</button>
+            <button type="button" class="mobileNavItem w-full text-left px-5 py-4 text-gray-700 hover:bg-red-50 hover:text-red-800 transition" data-target="departments">Research Centers</button>
+            <button type="button" class="mobileNavItem w-full text-left px-5 py-4 text-gray-700 hover:bg-red-50 hover:text-red-800 transition" data-target="details">About Us</button>
+            <button type="button" class="mobileNavItem w-full text-left px-5 py-4 text-gray-700 hover:bg-red-50 hover:text-red-800 transition" data-target="footer">Contact</button>
           </div>
         </div>
       </nav>
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="relative h-screen">
+    <section id="home" class="relative min-h-[100svh]">
       <div class="absolute inset-0">
         <img
           src="images/BSU2.png"
@@ -39,22 +55,29 @@
         />
         <div class="absolute inset-0 bg-gradient-to-r from-red-900/90 to-gray-900/75"></div>
       </div>
-      <div class="relative container mx-auto px-6 h-full flex items-center justify-between">
+      <div class="relative container mx-auto px-6 min-h-[100svh] pt-24 pb-12 flex items-center">
         <div class="max-w-2xl text-white" data-aos="fade-up">
-          <h2 class="text-5xl font-bold mb-6">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">
             Science, Technology, Engineering and Environment Research Hub
           </h2>
-          <p class="text-xl mb-8">
+          <p class="text-base sm:text-lg md:text-xl mb-8">
             The STEER Hub Research Centers advance science, engineering,
             technology, and environmental research, fostering innovation with
             societal impact. Located in Alangilan, Batangas City, it houses
             university research, local locators, and PEZA locators, driving
             economic growth.
           </p>
-          <button onclick="document.getElementById('details').scrollIntoView({ behavior: 'smooth' })"
-            class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg transition duration-300">
-            See More
-          </button>
+          <div class="flex flex-wrap items-center gap-4">
+            <button onclick="document.getElementById('details').scrollIntoView({ behavior: 'smooth' })"
+              class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg transition duration-300 shadow-lg shadow-red-900/30">
+              See More
+            </button>
+            <button onclick="document.getElementById('apps').scrollIntoView({ behavior: 'smooth' })"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 text-red-700 px-8 py-3 rounded-lg font-semibold border border-red-200 shadow-lg hover:-translate-y-0.5 hover:shadow-red-300/70 transition duration-300">
+              <span class="inline-block h-3 w-3 rounded-full bg-gradient-to-r from-red-500 to-orange-400 animate-pulse"></span>
+              STEER Hub Apps
+            </button>
+          </div>
         </div>
       </div>
       
@@ -94,8 +117,162 @@
        filter: brightness(1.2);
      }
    </style>   
-   
-   
+  
+  
+    </section>
+
+    <!-- STEER Hub Apps -->
+    <section id="apps" class="py-20 bg-gradient-to-b from-gray-50 via-white to-gray-100">
+      <div class="container mx-auto px-6 space-y-10">
+        <div class="flex flex-col gap-4" data-aos="fade-up">
+          <div class="inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 w-fit shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-gradient-to-r from-red-500 to-orange-400 animate-ping"></span>
+            Built by the DevOps Team
+          </div>
+          <div class="flex flex-col gap-3">
+            <h2 class="text-4xl font-bold text-gray-800">STEER Hub Apps</h2>
+            <p class="text-lg text-gray-600 max-w-3xl">
+              Explore the tools powering operations, events, and research. Tap a card to launch the app or preview what's coming soon.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="https://steerhub.batstateu.edu.ph/facility-usage" target="_blank" class="group relative overflow-hidden rounded-2xl bg-white shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+            <div class="absolute inset-0 bg-gradient-to-br from-red-500/5 via-transparent to-orange-400/5 opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="p-6 space-y-4 relative">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-red-100 text-red-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 7h12M6 11h12M6 15h7" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-gray-900">Facility Usage App</h3>
+                <p class="text-gray-600">Reserve labs and spaces with live availability.</p>
+              </div>
+              <span class="text-sm font-semibold text-red-600 group-hover:underline inline-flex items-center gap-1">
+                Open App
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 5h6m0 0v6m0-6L10 14" />
+                </svg>
+              </span>
+            </div>
+          </a>
+          <a href="https://steerhub.batstateu.edu.ph/inventory" target="_blank" class="group relative overflow-hidden rounded-2xl bg-white shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+            <div class="absolute inset-0 bg-gradient-to-br from-red-500/5 via-transparent to-orange-400/5 opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="p-6 space-y-4 relative">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-orange-100 text-orange-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-gray-900">Inventory System</h3>
+                <p class="text-gray-600">Track assets, supplies, and allocations in real time.</p>
+              </div>
+              <span class="text-sm font-semibold text-red-600 group-hover:underline inline-flex items-center gap-1">
+                Open App
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 5h6m0 0v6m0-6L10 14" />
+                </svg>
+              </span>
+            </div>
+          </a>
+          <a href="https://event.parallaxed.ph" target="_blank" class="group relative overflow-hidden rounded-2xl bg-white shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+            <div class="absolute inset-0 bg-gradient-to-br from-red-500/5 via-transparent to-orange-400/5 opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="p-6 space-y-4 relative">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-amber-100 text-amber-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h8m-8 4h5m-9 6h14M7 3v2m10-2v2M5 5h14v14H5z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-gray-900">Host Events App</h3>
+                <p class="text-gray-600">Plan, publish, and manage event experiences.</p>
+              </div>
+              <span class="text-sm font-semibold text-red-600 group-hover:underline inline-flex items-center gap-1">
+                Open App
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 5h6m0 0v6m0-6L10 14" />
+                </svg>
+              </span>
+            </div>
+          </a>
+          <a href="https://rmis.batstateu.edu.ph" target="_blank" class="group relative overflow-hidden rounded-2xl bg-white shadow-xl border border-gray-100 hover:-translate-y-2 transition duration-300">
+            <div class="absolute inset-0 bg-gradient-to-br from-red-500/5 via-transparent to-orange-400/5 opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="p-6 space-y-4 relative">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-red-100 text-red-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6l4 2M5 6h14v12H5z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-gray-900">Research Management Information System</h3>
+                <p class="text-gray-600">Centralize proposals, approvals, and research progress.</p>
+              </div>
+              <span class="text-sm font-semibold text-red-600 group-hover:underline inline-flex items-center gap-1">
+                Open App
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 5h6m0 0v6m0-6L10 14" />
+                </svg>
+              </span>
+            </div>
+          </a>
+          <button type="button" disabled aria-disabled="true" class="group relative overflow-hidden rounded-2xl bg-gray-50 text-gray-500 shadow-md border border-dashed border-gray-200 hover:-translate-y-1 transition duration-300 cursor-not-allowed focus:outline-none grayscale">
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-200/50 via-transparent to-gray-100 opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="p-6 space-y-4 relative">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-gray-200 text-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M5 6h14v12H5z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-gray-700">Attendance System</h3>
+                <p class="text-gray-500">Smart check-ins for labs, events, and daily ops.</p>
+              </div>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-gray-500">
+                Coming Soon
+                <span class="h-2 w-2 rounded-full bg-gray-400 animate-pulse"></span>
+              </span>
+            </div>
+          </button>
+          <button type="button" disabled aria-disabled="true" class="group relative overflow-hidden rounded-2xl bg-gray-50 text-gray-500 shadow-md border border-dashed border-gray-200 hover:-translate-y-1 transition duration-300 cursor-not-allowed focus:outline-none grayscale">
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-200/50 via-transparent to-gray-100 opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="p-6 space-y-4 relative">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-gray-200 text-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M5 6h14v12H5z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-gray-700">Guest Management System</h3>
+                <p class="text-gray-500">Streamlined visits and secure access for guests.</p>
+              </div>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-gray-500">
+                Coming Soon
+                <span class="h-2 w-2 rounded-full bg-gray-400 animate-pulse"></span>
+              </span>
+            </div>
+          </button>
+          <button type="button" disabled aria-disabled="true" class="group relative overflow-hidden rounded-2xl bg-gray-50 text-gray-500 shadow-md border border-dashed border-gray-200 hover:-translate-y-1 transition duration-300 cursor-not-allowed focus:outline-none grayscale">
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-200/50 via-transparent to-gray-100 opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="p-6 space-y-4 relative">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-gray-200 text-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v12m8-6H4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-gray-700">Smart University Digital Twin + WSN</h3>
+                <p class="text-gray-500">Real-time campus insights powered by sensors and analytics.</p>
+              </div>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-gray-500">
+                Coming Soon
+                <span class="h-2 w-2 rounded-full bg-gray-400 animate-pulse"></span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- Department Carousel -->
@@ -229,9 +406,10 @@
       </div>
     </section>
 
-    <section id="details" class="relative custom-bg bg-cover bg-center bg-no-repeat">
-      <div class="relative container mx-auto px-6 h-full flex items-center font-sans p-10 h-min-screen">
-        <div class="prose prose-lg text-xl text-black text-justify font-sans">
+    <section id="details" class="relative bg-[url('images/bg/STEER-Hub.jpg')] bg-cover bg-center bg-no-repeat">
+      <div class="absolute inset-0 bg-white/85"></div>
+      <div class="relative container mx-auto px-6 py-12 md:py-16">
+        <div class="prose prose-lg text-base sm:text-lg md:text-xl text-black text-justify font-sans max-w-none">
           <h1 class="text-left text-3xl mb-6 font-bold" style="font-family: Arial, sans-serif;">
             INFORMATION
           </h1>
@@ -273,6 +451,7 @@
             <h3 class="text-xl font-bold mb-4">Quick Links</h3>
             <ul class="space-y-2">
               <li><a href="#home" class="hover:text-red-400">Home</a></li>
+              <li><a href="#apps" class="hover:text-red-400">Apps</a></li>
               <li><a href="#departments" class="hover:text-red-400">Research Centers</a></li>
               <li><a href="#details" class="hover:text-red-400">About Us</a></li>
               <li><a href="#footer" class="hover:text-red-400">Contact</a></li>
@@ -296,6 +475,39 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
       AOS.init();
+
+      // Mobile menu (responsive nav)
+      document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('mobileMenuButton');
+        const menu = document.getElementById('mobileMenu');
+        if (!btn || !menu) return;
+
+        const closeMenu = () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        };
+
+        btn.addEventListener('click', () => {
+          const isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.mobileNavItem').forEach((el) => {
+          el.addEventListener('click', () => {
+            const target = el.getAttribute('data-target');
+            const section = target ? document.getElementById(target) : null;
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+            closeMenu();
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+            closeMenu();
+          }
+        });
+      });
     </script>
   </body>
 </html>
